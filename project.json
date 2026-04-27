@@ -1,0 +1,25 @@
+{
+  "overview": "DriveNest is a premium Google Drive-style cloud storage platform where users can create unlimited nested folders, upload and manage images, and track their storage usage — all in a clean, responsive SaaS interface.",
+  "features": [
+    "Internet Identity login and protected access",
+    "Nested folder management with tree view and breadcrumb navigation",
+    "Drag-and-drop image uploads with progress tracking",
+    "Recursive folder size calculation across all nested levels",
+    "Instant search across folders and images",
+    "Grid and list view toggle for browsing",
+    "Dashboard with storage stats and quick access",
+    "Profile management with display name editing",
+    "Dark mode support"
+  ],
+  "category": "productivity",
+  "tags": [
+    "cloud-storage",
+    "file-management",
+    "drive",
+    "folders",
+    "image-upload",
+    "dashboard",
+    "productivity"
+  ],
+  "last_updated": "2026-04-27T09:18:10.814Z"
+}

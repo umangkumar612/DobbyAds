@@ -1,0 +1,86 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserProfile = record {displayName: text;};
+type Timestamp = int;
+type StorageSummary = 
+ record {
+   totalFolders: nat;
+   totalImages: nat;
+   totalSize: nat;
+ };
+type SearchResult = 
+ record {
+   folders: vec Folder;
+   images: vec Image;
+ };
+type ImageId = text;
+type Image = 
+ record {
+   "blob": ExternalBlob;
+   createdAt: Timestamp;
+   folderId: FolderId;
+   id: ImageId;
+   name: text;
+   ownerId: principal;
+   size: nat;
+ };
+type FolderId = text;
+type Folder = 
+ record {
+   createdAt: Timestamp;
+   id: FolderId;
+   name: text;
+   ownerId: principal;
+   parentId: opt FolderId;
+ };
+type ExternalBlob = blob;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createFolder: (name: text, parentId: opt FolderId) -> (Folder);
+  deleteFolder: (id: FolderId) -> (bool);
+  deleteImage: (id: ImageId) -> (bool);
+  getCallerUserProfile: () -> (opt UserProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFolder: (id: FolderId) -> (opt Folder) query;
+  getFolderSize: (id: FolderId) -> (nat) query;
+  getFolders: () -> (vec Folder) query;
+  getImages: (folderId: FolderId) -> (vec Image) query;
+  getProfile: () -> (opt UserProfile) query;
+  getStorageSummary: () -> (StorageSummary) query;
+  getUserProfile: (user: principal) -> (opt UserProfile) query;
+  isCallerAdmin: () -> (bool) query;
+  saveCallerUserProfile: (profile: UserProfile) -> ();
+  searchContent: (searchTerm: text) -> (SearchResult) query;
+  updateFolder: (id: FolderId, name: text) -> (bool);
+  updateImage: (id: ImageId, name: text) -> (bool);
+  updateProfile: (displayName: text) -> ();
+  uploadImage: (name: text, "blob": ExternalBlob, size: nat, folderId:
+   FolderId) -> (Image);
+}
